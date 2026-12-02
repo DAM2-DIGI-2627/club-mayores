@@ -1,0 +1,100 @@
+/* Club Mayores · estilos pensados para socios de 70-80 años.
+   Contrastes (fórmula WCAG): texto #1A1A1A sobre #FFFFFF ≈ 17,4:1;
+   botón #FFFFFF sobre #0B3D91 ≈ 10,0:1. Ambos superan el 7:1 (AAA). */
+
+:root {
+  --texto: #1A1A1A;
+  --fondo: #FFFFFF;
+  --azul: #0B3D91;
+  --azul-oscuro: #072A66;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* 137,5 % de 16 px = 22 px; respeta si la persona agranda la letra del móvil */
+  font-size: 137.5%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+.bienvenida {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  color: var(--azul);
+}
+
+.lema {
+  margin: 0 0 2rem;
+}
+
+.boton {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--azul);
+  /* Borde oscuro: el botón se distingue por su forma, no solo por el color */
+  border: 3px solid var(--texto);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--azul-oscuro);
+  text-decoration: underline;
+}
+
+.boton:active {
+  transform: translateY(2px);
+}
+
+/* Foco visible y grueso, también para quien usa teclado o lector de pantalla */
+.boton:focus-visible {
+  outline: 4px solid var(--texto);
+  outline-offset: 4px;
+  text-decoration: underline;
+}
+
+.mensaje {
+  margin: 2rem 0 0;
+  font-weight: 700;
+}
+
+/* Solo se ve cuando hay texto. Se marca con borde e icono, no solo con color. */
+.mensaje:not(:empty) {
+  padding: 1rem 1.25rem;
+  border: 3px solid var(--texto);
+  border-left-width: 12px;
+  border-radius: 8px;
+}
+
+.mensaje:not(:empty)::before {
+  content: "✔ ";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton:active {
+    transform: none;
+  }
+}
