@@ -1,4 +1,3 @@
-y programable en Codespaces.
 # 0001 · Plataforma de la app
 
 - **Estado:** propuesta
