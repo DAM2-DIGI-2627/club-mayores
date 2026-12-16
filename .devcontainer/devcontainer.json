@@ -1,0 +1,19 @@
+{
+  // Entorno de Club Mayores. Quien cree un Codespace nuevo no instala nada:
+  // al crearse ya tiene Node, las dependencias y el puerto del servidor abierto.
+  "name": "Club Mayores",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    // Node 24: trae SQLite integrado (node:sqlite), por eso no hay que instalar nada más.
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" },
+    // gh: lo usan las normas de AGENTS.md para abrir las pull requests.
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  // Se ejecuta una vez, al crear el Codespace: instala las dependencias del servidor (Express).
+  "postCreateCommand": "npm install --prefix server",
+  // Puerto del servidor (npm start, dentro de server/). Los Codespaces dan HTTPS solos.
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Club Mayores (servidor)", "onAutoForward": "notify" }
+  }
+}
