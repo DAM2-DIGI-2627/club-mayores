@@ -9,6 +9,13 @@
 *.sqlite
 *.sqlite3
 
+# Datos del servidor (SQLite): ficticios, pero no van al repositorio
+server/datos/
+
+# Claves y certificados
+*.pem
+*.key
+
 # Dependencias y compilados
 node_modules/
 dist/
