@@ -50,7 +50,9 @@ GitHub en lugar de en desarrollar la aplicación.
 5. Cada decisión técnica se escribe en [`docs/decisiones/`](docs/decisiones/).
 6. **Nunca** se suben contraseñas, claves ni datos reales de personas al repositorio.
 
-El tablero, las issues y la revisión entre compañeros quedan aparcados.
+Desde el Hito 1 (16/12/2026), cada uno tiene **una issue** con su parte del hito: su
+pull request la cierra (`Closes #N`). Y cada uno deja un comentario útil en la pull
+request de un compañero: qué ha probado o qué no entiende. El tablero sigue aparcado.
 
 ¿Dudas con algún paso? → [GUIA_GITHUB.md](GUIA_GITHUB.md), apartado 0.
 

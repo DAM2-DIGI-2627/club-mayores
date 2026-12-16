@@ -3,6 +3,12 @@
 .env.*
 !.env.example
 
+# Base de datos local del servidor (SQLite): datos de prueba, no van al repositorio
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
 # Dependencias y compilados
 node_modules/
 dist/
