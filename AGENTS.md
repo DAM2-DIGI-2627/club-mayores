@@ -14,6 +14,7 @@ de él y tiene que saber explicarlo. Habla siempre en castellano.
 | Decisión de datos y alojamiento (AE3.1) | `docs/decisiones/0002-datos.md` |
 | Modelo de datos (Hito 1) | `docs/modelo-datos.md` |
 | Pruebas de un hito | `docs/pruebas/hito<N>.md` |
+| Prueba con una persona mayor | `docs/pruebas/hito<N>-persona-mayor.md` |
 | Lo que ve el móvil: pantallas, estilos, service worker | `app/` |
 | Servidor y base de datos | `server/` |
 | Entorno del Codespace | `.devcontainer/` |
