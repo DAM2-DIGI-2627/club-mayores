@@ -77,3 +77,66 @@
 | `socio_id` | `INTEGER` | `NOT NULL, FOREIGN KEY -> socio(id)` | Persona socia que responde. |
 | `estado` | `TEXT` | `NOT NULL DEFAULT 'apuntado'` | `'apuntado'`, `'no_asiste'` o `'lista_espera'`. |
 | `respondido_en` | `TEXT` | `NOT NULL DEFAULT CURRENT_TIMESTAMP` | Fecha ISO-8601 de inscripción. |
+
+---
+
+## 4. Esquema SQL de referencia para SQLite (`server/`)
+
+```sql
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS asociacion (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    localidad TEXT,
+    creada_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS socio (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    asociacion_id INTEGER NOT NULL,
+    nombre TEXT NOT NULL,
+    telefono TEXT,
+    rol TEXT NOT NULL DEFAULT 'socio' CHECK (rol IN ('junta', 'socio')),
+    estado_cuota TEXT NOT NULL DEFAULT 'pendiente' CHECK (estado_cuota IN ('al_corriente', 'pendiente')),
+    activo INTEGER NOT NULL DEFAULT 1 CHECK (activo IN (0, 1)),
+    alta_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (asociacion_id) REFERENCES asociacion(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS invitacion (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    asociacion_id INTEGER NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    creada_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    caduca_en TEXT NOT NULL,
+    usada INTEGER NOT NULL DEFAULT 0 CHECK (usada IN (0, 1)),
+    usada_en TEXT,
+    revocada INTEGER NOT NULL DEFAULT 0 CHECK (revocada IN (0, 1)),
+    socio_id INTEGER,
+    FOREIGN KEY (asociacion_id) REFERENCES asociacion(id) ON DELETE CASCADE,
+    FOREIGN KEY (socio_id) REFERENCES socio(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS actividad (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    asociacion_id INTEGER NOT NULL,
+    titulo TEXT NOT NULL,
+    descripcion TEXT,
+    fecha_evento TEXT NOT NULL,
+    plazas_max INTEGER,
+    creada_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (asociacion_id) REFERENCES asociacion(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS respuesta (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    actividad_id INTEGER NOT NULL,
+    socio_id INTEGER NOT NULL,
+    estado TEXT NOT NULL DEFAULT 'apuntado' CHECK (estado IN ('apuntado', 'no_asiste', 'lista_espera')),
+    respondido_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (actividad_id, socio_id),
+    FOREIGN KEY (actividad_id) REFERENCES actividad(id) ON DELETE CASCADE,
+    FOREIGN KEY (socio_id) REFERENCES socio(id) ON DELETE CASCADE
+);
+```
